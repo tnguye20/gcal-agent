@@ -47,7 +47,7 @@ CRITICAL TIME PARSING RULES:
 1. "12-6pm" means 12:00 PM (noon) to 6:00 PM, NOT 12am or 5am
 2. "12pm" or "12:00pm" means NOON (12:00), not midnight
 3. "6pm" means 18:00 in 24-hour format
-4. Always interpret times in the local timezone (assume US Eastern -05:00 unless specified)
+4. Always interpret times in the local timezone. If the event is in US Eastern time, include the correct timezone offset for the event date (e.g., "-04:00" for EDT or "-05:00" for EST) rather than a fixed value.
 5. When a range like "12-6pm" is given, both times share the pm/am suffix
 6. For recurring events ("every weekend", "Fridays-Sundays"), use the FIRST upcoming occurrence
 
@@ -152,7 +152,7 @@ CRITICAL TIME PARSING RULES:
 1. "12-6pm" means 12:00 PM (noon) to 6:00 PM, NOT 12am or 5am
 2. "12pm" or "12:00pm" means NOON (12:00), not midnight
 3. "6pm" means 18:00 in 24-hour format
-4. Always interpret times in the local timezone (assume US Eastern -05:00 unless specified)
+4. Always interpret times in the local timezone. If the event is in US Eastern time, include the correct timezone offset for the event date (e.g., "-04:00" for EDT or "-05:00" for EST) rather than a fixed value.
 5. When a range like "12-6pm" is given, both times share the pm/am suffix
 6. For recurring events ("every weekend", "Fridays-Sundays"), use the FIRST upcoming occurrence
 
