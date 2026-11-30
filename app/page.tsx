@@ -2,13 +2,13 @@
 
 import { useState, useEffect } from 'react';
 import NextImage from 'next/image';
-import { useUser, useClerk, SignIn } from '@clerk/nextjs';
+import { useUser, useClerk, SignInButton, UserButton } from '@clerk/nextjs';
 import { ExtractionRequest, ExtractionResponse } from '@/lib/types';
 
 type TabType = 'instagram' | 'text' | 'image';
 
 export default function Home() {
-  const { isSignedIn, user } = useUser();
+  const { isLoaded, isSignedIn, user } = useUser();
   const { openSignIn } = useClerk();
   const [activeTab, setActiveTab] = useState<TabType>('instagram');
   const [instagramUrl, setInstagramUrl] = useState('');
@@ -306,7 +306,36 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4 sm:p-6 md:p-8">
+    <main className="relative min-h-screen bg-[#0a0a0a] flex items-center justify-center p-4 sm:p-6 md:p-8">
+      <div className="absolute top-4 right-4 z-20">
+        {!isLoaded ? (
+          <div className="h-10 w-28 rounded-full border border-zinc-800 bg-zinc-900/80 animate-pulse" aria-label="Loading account status" />
+        ) : isSignedIn ? (
+          <div className="flex items-center gap-2 rounded-full border border-emerald-500/20 bg-zinc-900/90 p-1.5 pr-3 shadow-lg backdrop-blur-md">
+            <UserButton
+              afterSignOutUrl="/"
+              appearance={{ elements: { avatarBox: 'h-8 w-8' } }}
+            />
+            <div className="hidden min-w-0 sm:block">
+              <p className="max-w-32 truncate text-xs font-medium text-zinc-100">
+                {user.fullName || user.primaryEmailAddress?.emailAddress || 'Signed in'}
+              </p>
+              <p className="flex items-center gap-1 text-[10px] text-emerald-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                Signed in
+              </p>
+            </div>
+          </div>
+        ) : (
+          <SignInButton mode="modal">
+            <button className="inline-flex h-10 items-center gap-2 rounded-full border border-zinc-700 bg-zinc-900/90 px-4 text-sm font-medium text-zinc-200 shadow-lg backdrop-blur-md transition hover:border-zinc-600 hover:bg-zinc-800 active:scale-[0.98]">
+              <span className="h-2 w-2 rounded-full bg-zinc-500" />
+              Sign in
+            </button>
+          </SignInButton>
+        )}
+      </div>
+
       <div className="bg-gradient-to-br from-zinc-900 to-black border border-zinc-800 rounded-2xl sm:rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 md:p-10 backdrop-blur-xl">
         <div className="flex items-center justify-center gap-3 mb-2">
           <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-violet-600 rounded-xl flex items-center justify-center">
@@ -458,6 +487,10 @@ export default function Home() {
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                 </svg>
                 Processing...
+              </span>
+            ) : isLoaded && !isSignedIn ? (
+              <span className="inline-flex items-center gap-2 justify-center">
+                Sign in to Extract Event
               </span>
             ) : 'Extract Event'}
           </button>
